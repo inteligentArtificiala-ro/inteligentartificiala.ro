@@ -1,8 +1,13 @@
 {
-  "actualizat": "2026-11-09T13:00:27Z",
+  "actualizat": "2026-11-16T13:20:24Z",
   "laboratoare": {
     "control-continuu-ppo-halfcheetah": {
       "istoric": [
+        {
+          "data": "2026-11-16T09:34:57Z",
+          "durata": 456,
+          "stare": "reusita"
+        },
         {
           "data": "2026-11-09T09:44:17Z",
           "durata": 596,
@@ -16,16 +21,16 @@
       ],
       "ultimaRulare": {
         "celule": 7,
-        "data": "2026-11-09T09:44:17Z",
-        "durata": 596,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:57Z",
+        "durata": 456,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "control-continuu-ppo-halfcheetah",
         "mediu": {
           "memorie": 16,
           "pachete": {
             "gymnasium": "1.4.0",
-            "mujoco": "4.0.0",
-            "numpy": "2.5.4",
+            "mujoco": "4.0.1",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu"
           },
           "placaGrafica": null,
@@ -38,16 +43,16 @@
       },
       "ultimaRulareReusita": {
         "celule": 7,
-        "data": "2026-11-09T09:44:17Z",
-        "durata": 596,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:57Z",
+        "durata": 456,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "control-continuu-ppo-halfcheetah",
         "mediu": {
           "memorie": 16,
           "pachete": {
             "gymnasium": "1.4.0",
-            "mujoco": "4.0.0",
-            "numpy": "2.5.4",
+            "mujoco": "4.0.1",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu"
           },
           "placaGrafica": null,
@@ -62,6 +67,11 @@
     "difuzie-imagini-si-sunete": {
       "istoric": [
         {
+          "data": "2026-11-16T09:34:52Z",
+          "durata": 6346,
+          "stare": "esuata"
+        },
+        {
           "data": "2026-11-09T09:44:28Z",
           "durata": 8236,
           "stare": "esuata"
@@ -74,23 +84,23 @@
       ],
       "ultimaRulare": {
         "celule": 24,
-        "data": "2026-11-09T09:44:28Z",
-        "durata": 8236,
+        "data": "2026-11-16T09:34:52Z",
+        "durata": 6346,
         "eroare": {
           "celula": 35,
           "mesaj": "AttributeError: 'GPT2Model' object has no attribute '_update_model_kwargs_for_generation'",
           "sursa": "import scipy.io.wavfile"
         },
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "difuzie-imagini-si-sunete",
         "mediu": {
           "memorie": 16,
           "pachete": {
             "accelerate": "1.15.0",
-            "diffusers": "0.42.1",
-            "numpy": "2.5.4",
+            "diffusers": "0.43.0",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu",
-            "transformers": "5.22.2"
+            "transformers": "5.23.0"
           },
           "placaGrafica": null,
           "procesoare": 4,
@@ -104,6 +114,11 @@
     "model-lingvistic-de-la-zero": {
       "istoric": [
         {
+          "data": "2026-11-16T09:34:56Z",
+          "durata": 13504,
+          "stare": "reusita"
+        },
+        {
           "data": "2026-11-09T09:44:16Z",
           "durata": 11753,
           "stare": "reusita"
@@ -116,14 +131,14 @@
       ],
       "ultimaRulare": {
         "celule": 17,
-        "data": "2026-11-09T09:44:16Z",
-        "durata": 11753,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:56Z",
+        "durata": 13504,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "model-lingvistic-de-la-zero",
         "mediu": {
           "memorie": 16,
           "pachete": {
-            "numpy": "2.5.4",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu"
           },
           "placaGrafica": null,
@@ -136,14 +151,14 @@
       },
       "ultimaRulareReusita": {
         "celule": 17,
-        "data": "2026-11-09T09:44:16Z",
-        "durata": 11753,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:56Z",
+        "durata": 13504,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "model-lingvistic-de-la-zero",
         "mediu": {
           "memorie": 16,
           "pachete": {
-            "numpy": "2.5.4",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu"
           },
           "placaGrafica": null,
@@ -158,6 +173,11 @@
     "model-local-transformers": {
       "istoric": [
         {
+          "data": "2026-11-16T09:34:49Z",
+          "durata": 2850,
+          "stare": "reusita"
+        },
+        {
           "data": "2026-11-09T09:44:27Z",
           "durata": 5091,
           "stare": "reusita"
@@ -170,17 +190,17 @@
       ],
       "ultimaRulare": {
         "celule": 13,
-        "data": "2026-11-09T09:44:27Z",
-        "durata": 5091,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:49Z",
+        "durata": 2850,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "model-local-transformers",
         "mediu": {
           "memorie": 16,
           "pachete": {
             "accelerate": "1.15.0",
-            "numpy": "2.5.4",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu",
-            "transformers": "5.22.2"
+            "transformers": "5.23.0"
           },
           "placaGrafica": null,
           "procesoare": 4,
@@ -192,17 +212,17 @@
       },
       "ultimaRulareReusita": {
         "celule": 13,
-        "data": "2026-11-09T09:44:27Z",
-        "durata": 5091,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:49Z",
+        "durata": 2850,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "model-local-transformers",
         "mediu": {
           "memorie": 16,
           "pachete": {
             "accelerate": "1.15.0",
-            "numpy": "2.5.4",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu",
-            "transformers": "5.22.2"
+            "transformers": "5.23.0"
           },
           "placaGrafica": null,
           "procesoare": 4,
@@ -216,6 +236,11 @@
     "retele-neuronale-de-la-zero": {
       "istoric": [
         {
+          "data": "2026-11-16T09:34:51Z",
+          "durata": 44,
+          "stare": "reusita"
+        },
+        {
           "data": "2026-11-09T09:44:16Z",
           "durata": 62,
           "stare": "reusita"
@@ -228,14 +253,14 @@
       ],
       "ultimaRulare": {
         "celule": 13,
-        "data": "2026-11-09T09:44:16Z",
-        "durata": 62,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:51Z",
+        "durata": 44,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "retele-neuronale-de-la-zero",
         "mediu": {
-          "memorie": 16,
+          "memorie": 15,
           "pachete": {
-            "numpy": "2.5.4",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu"
           },
           "placaGrafica": null,
@@ -248,14 +273,14 @@
       },
       "ultimaRulareReusita": {
         "celule": 13,
-        "data": "2026-11-09T09:44:16Z",
-        "durata": 62,
-        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/42595535947",
+        "data": "2026-11-16T09:34:51Z",
+        "durata": 44,
+        "jurnal": "https://github.com/inteligentArtificiala-ro/inteligentartificiala.ro/actions/runs/43840857189",
         "laborator": "retele-neuronale-de-la-zero",
         "mediu": {
-          "memorie": 16,
+          "memorie": 15,
           "pachete": {
-            "numpy": "2.5.4",
+            "numpy": "2.5.5",
             "torch": "2.15.0+cpu"
           },
           "placaGrafica": null,
