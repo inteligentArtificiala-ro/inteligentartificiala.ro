@@ -1,15 +1,13 @@
 ---
 // Laboratoarele de pe prima pagină, fiecare cu notebookul Jupyter care conține tot codul lui: deschiderea în Google
 // Colab, fișierul pe GitHub și descărcarea. Laboratoarele vin din grupul „Laboratoare” al barei laterale
-// (astro.config.mjs), ca în meniul din Header.astro, deci un laborator nou apare aici automat. Nivelul vine din pagina
-// de introducere a laboratorului, iar data ultimei rulări automate reușite a notebookului, din src/utils/verificari.ts.
+// (astro.config.mjs), ca în meniul din Header.astro, deci un laborator nou apare aici automat. Nivelul și descrierea
+// vin din pagina de introducere a laboratorului.
 import { getCollection } from 'astro:content';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import { LEVELS } from '../consts';
-import { formatDate, pluralize } from '../utils/format';
+import { pluralize } from '../utils/format';
 import { colabUrl, githubUrl, notebookLaborator, verificaNotebook } from '../utils/notebooks';
-import { verificareLaborator } from '../utils/verificari';
-import ColabLogo from './ColabLogo.astro';
 
 type SidebarEntry = StarlightRouteData['sidebar'][number];
 type Link = Extract<SidebarEntry, { type: 'link' }>;
@@ -29,16 +27,15 @@ const laboratoare = (grup?.type === 'group' ? grup.entries : []).flatMap((e) => 
   const laborator = id.split('/')[1];
   const notebook = notebookLaborator(laborator);
   verificaNotebook(notebook);
-  const ultima = verificareLaborator(laborator)?.ultimaRulare;
+  const intro = docs.get(id)?.data;
   return [
     {
       nume: e.label,
       href: pagini[0].href,
-      nivel: docs.get(id)?.data.level,
+      nivel: intro?.level,
+      descriere: intro?.description,
       pagini: pluralize(pagini.length, 'pagină', 'pagini'),
       notebook,
-      fisier: notebook.split('/').at(-1),
-      verificat: ultima?.stare === 'reusita' ? formatDate(ultima.data) : undefined,
     },
   ];
 });
@@ -46,7 +43,7 @@ const laboratoare = (grup?.type === 'group' ? grup.entries : []).flatMap((e) => 
 
 <ul class='laboratoare not-content' data-pagefind-ignore>
   {
-    laboratoare.map(({ nume, href, nivel, pagini, notebook, fisier, verificat }) => (
+    laboratoare.map(({ nume, href, nivel, descriere, pagini, notebook }) => (
       <li>
         <div class='antet'>
           <a class='nume' {href}>
@@ -60,27 +57,19 @@ const laboratoare = (grup?.type === 'group' ? grup.entries : []).flatMap((e) => 
               </span>
             )}
             <span>{pagini}</span>
-            {verificat && (
-              <span class='verificat' title='Notebookul a rulat automat de la prima la ultima celulă.'>
-                <span aria-hidden='true'>✓</span> rulat pe {verificat}
-              </span>
-            )}
           </span>
         </div>
-        <div class='notebook'>
-          <code>{fisier}</code>
-          <span class='actiuni'>
-            <a class='colab' href={colabUrl(notebook)}>
-              <ColabLogo />
-              Colab<span class='sr-only'>: {nume}</span>
-            </a>
-            <a href={githubUrl(notebook)}>
-              GitHub<span class='sr-only'>: {nume}</span>
-            </a>
-            <a href={`/${notebook}`} download>
-              Descărcare<span class='sr-only'>: {nume}</span>
-            </a>
-          </span>
+        {descriere && <p class='descriere'>{descriere}</p>}
+        <div class='actiuni'>
+          <a href={colabUrl(notebook)}>
+            Google Colab<span class='sr-only'>: {nume}</span>
+          </a>
+          <a href={githubUrl(notebook)}>
+            GitHub<span class='sr-only'>: {nume}</span>
+          </a>
+          <a href={`/${notebook}`} download>
+            Descărcare<span class='sr-only'>: {nume}</span>
+          </a>
         </div>
       </li>
     ))
@@ -113,8 +102,7 @@ const laboratoare = (grup?.type === 'group' ? grup.entries : []).flatMap((e) => 
     border-top: 1px solid var(--sl-color-hairline);
   }
 
-  .antet,
-  .notebook {
+  .antet {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -143,11 +131,6 @@ const laboratoare = (grup?.type === 'group' ? grup.entries : []).flatMap((e) => 
     color: var(--sl-color-gray-3);
   }
 
-  .verificat > span {
-    color: var(--sl-color-green-high);
-    font-weight: 700;
-  }
-
   .nivel {
     display: inline-flex;
     align-items: center;
@@ -172,15 +155,15 @@ const laboratoare = (grup?.type === 'group' ? grup.entries : []).flatMap((e) => 
     background: var(--cerneala);
   }
 
-  .notebook code {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: var(--sl-text-xs);
-    color: var(--sl-color-gray-3);
+  .descriere {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
   }
 
   .actiuni {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 1.1rem;
@@ -194,23 +177,5 @@ const laboratoare = (grup?.type === 'group' ? grup.entries : []).flatMap((e) => 
   .actiuni a:hover,
   .actiuni a:focus-visible {
     color: var(--sl-color-white);
-  }
-
-  .actiuni .colab {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.15rem 0.7rem 0.15rem 0.35rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 999px;
-    color: var(--sl-color-white);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .actiuni .colab:hover,
-  .actiuni .colab:focus-visible {
-    border-color: var(--sl-color-accent);
-    background: var(--sl-color-accent-low);
   }
 </style>

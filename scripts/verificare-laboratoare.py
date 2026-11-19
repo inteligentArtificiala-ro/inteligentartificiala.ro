@@ -1,4 +1,4 @@
-"""Rulează notebookurile laboratoarelor de la prima la ultima celulă și păstrează rezultatele pentru site.
+"""Rulează notebookurile laboratoarelor de la prima la ultima celulă și păstrează rezultatele.
 
 Workflow-ul .github/workflows/verificare-laboratoare.yml îl folosește în fiecare săptămână, în două feluri:
 
@@ -9,9 +9,7 @@ Workflow-ul .github/workflows/verificare-laboratoare.yml îl folosește în fiec
 rezultate/<lab>.json (starea, data, durata, celula la care s-a oprit, mediul) și notebookul rulat, cu rezultatele
 celulelor, în rezultate/<lab>.ipynb. Iese cu codul 1 dacă rularea nu ajunge la ultima celulă.
 
-`combinare` adaugă rezultatele în verificari.json, păstrat pe ramura `verificari` a repozitoriului. deploy.yml copiază
-fișierul în src/data/, iar site-ul arată ultima rulare pe pagina de introducere a fiecărui laborator, sub butonul
-Colab (src/components/Colab.astro).
+`combinare` adaugă rezultatele în verificari.json, păstrat pe ramura `verificari` a repozitoriului.
 
 `rulare` are nevoie de nbclient, nbformat și ipykernel, în mediul Python în care rulează și notebookul.
 """

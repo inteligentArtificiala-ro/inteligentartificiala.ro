@@ -4,7 +4,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import { existsSync } from 'node:fs';
 
-// Durata episodului, în cuvinte; aceeași funcție scrie și durata rulării notebookurilor laboratoarelor.
+// Durata episodului, în cuvinte.
 export { durata } from './format';
 
 export type Video = CollectionEntry<'videouri'>;

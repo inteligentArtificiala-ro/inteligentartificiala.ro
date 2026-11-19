@@ -26,10 +26,10 @@ The notebooks of the Transformers and diffusion labs are generated from the code
 
 ### Weekly runs
 
-Every Monday, [`verificare-laboratoare.yml`](.github/workflows/verificare-laboratoare.yml) runs every lab notebook from the first cell to the last, as in a fresh Colab runtime (root, Python 3.12, PyTorch preinstalled) but on a CPU-only GitHub Actions runner. The cells download the lab code from the live site, so the run checks what readers get, and a `!` or `%pip` command that fails stops the run. [`scripts/verificare-laboratoare.py`](scripts/verificare-laboratoare.py) runs each notebook with nbclient and merges the results into `verificari.json` on the `verificari` branch; the executed notebooks are kept as workflow artifacts for 30 days. When the workflow finishes, the deploy runs, copies `verificari.json` into `src/data/`, and each lab's introduction page shows the last run under the Colab button: the date and duration, or the cell where it stopped, with a link to the log. To see the results locally:
+Every Monday, [`verificare-laboratoare.yml`](.github/workflows/verificare-laboratoare.yml) runs every lab notebook from the first cell to the last, as in a fresh Colab runtime (root, Python 3.12, PyTorch preinstalled) but on a CPU-only GitHub Actions runner. The cells download the lab code from the live site, so the run checks what readers get, and a `!` or `%pip` command that fails stops the run. [`scripts/verificare-laboratoare.py`](scripts/verificare-laboratoare.py) runs each notebook with nbclient and merges the results into `verificari.json` on the `verificari` branch; the executed notebooks are kept as workflow artifacts for 30 days. To see the results locally:
 
 ```bash
-git fetch origin verificari && mkdir -p src/data && git show FETCH_HEAD:verificari.json > src/data/verificari.json
+git fetch origin verificari && git show FETCH_HEAD:verificari.json
 ```
 
 ## Videos

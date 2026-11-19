@@ -11,12 +11,10 @@
  *
  * Colab citește fișierul de pe ramura `main`, așa că un notebook nou se deschide abia după ce ajunge pe GitHub.
  * Pagina nu încarcă nimic de la Google: logoul este desenat în ColabLogo.astro, iar Colab primește vizitatorul doar
- * după clic. Dedesubt apare ultima rulare automată a notebookului (VerificareLaborator.astro).
+ * după clic.
  */
 import { colabUrl, verificaNotebook } from '../utils/notebooks';
-import { laboratorulNotebookului } from '../utils/verificari';
 import ColabLogo from './ColabLogo.astro';
-import VerificareLaborator from './VerificareLaborator.astro';
 
 interface Props {
   /** Calea notebookului, relativă la public/. */
@@ -36,7 +34,6 @@ const colab = colabUrl(notebook);
     </a>
     <a class='descarcare' href={`/${notebook}`} download>Descărcare notebook</a>
   </p>
-  <VerificareLaborator laborator={laboratorulNotebookului(notebook)} />
 </div>
 
 <style>

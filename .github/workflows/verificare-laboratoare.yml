@@ -3,7 +3,7 @@ name: Verificarea laboratoarelor
 # În fiecare săptămână, notebookul fiecărui laborator rulează de la prima la ultima celulă, ca într-un runtime Colab
 # nou (Linux, utilizatorul root, Python 3.12, PyTorch deja instalat), dar doar pe procesor. Celulele descarcă codul
 # laboratoarelor de pe site, deci se verifică exact ce primește un cititor. Rezultatele ajung pe ramura `verificari`
-# (verificari.json), iar deploy.yml, pornit la finalul acestui workflow, le afișează pe paginile laboratoarelor.
+# (verificari.json).
 # Detalii în scripts/verificare-laboratoare.py.
 
 on:
