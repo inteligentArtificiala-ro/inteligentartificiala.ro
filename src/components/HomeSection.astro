@@ -23,7 +23,8 @@ const { id, titlu } = Astro.props;
   .sectiune-acasa {
     display: grid;
     gap: var(--sl-exquisitus-space-xl) var(--sl-exquisitus-shell-gutter);
-    align-items: start;
+    /* Centrate pe verticală, ca textul și lista din hero (align-items din tema starlight-theme-exquisitus). */
+    align-items: center;
     margin-top: var(--sl-exquisitus-space-6xl);
   }
 
